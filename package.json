@@ -13,6 +13,7 @@
     "@html-eslint/eslint-plugin": "^0.58.1",
     "@html-eslint/parser": "^0.58.1",
     "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/cannon": "^0.1.13",
     "@types/node": "^25.5.0",
     "@types/three": "^0.183.1",
     "@vitejs/plugin-vue": "^6.0.4",
@@ -27,6 +28,7 @@
     "vue-eslint-parser": "^10.4.0"
   },
   "dependencies": {
+    "cannon": "^0.6.2",
     "gsap": "3.12",
     "lil-gui": "^0.21.0",
     "three": "^0.183.2",
