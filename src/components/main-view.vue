@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import * as THREE from 'three';
-import { onMounted, ref } from 'vue';
-import { WebGLRenderer } from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls';
 import GUI from 'lil-gui';
+import * as THREE from 'three';
+import { AmbientLight, WebGLRenderer } from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls';
+import { GLTFLoader } from 'three/examples/jsm/Addons.js';
+import { onMounted, ref } from 'vue';
+import burgerModelPath from '~/assets/models/Burger/burger.glb?url';
 
 const gui = new GUI();
 
@@ -18,10 +20,18 @@ const scene = new THREE.Scene();
 
 const aspectRatio = width / height;
 const camera = new THREE.PerspectiveCamera(75, aspectRatio);
+camera.position.set(0, 1, -3);
 scene.add(camera);
 
 const canvas = ref<HTMLCanvasElement | null>(null);
 let renderer: WebGLRenderer;
+
+const modelLoader = new GLTFLoader();
+const burgerModel = await modelLoader.loadAsync(burgerModelPath);
+scene.add(burgerModel.scene);
+
+const ambientLight = new AmbientLight('#ffffff', 1.5);
+scene.add(ambientLight);
 
 onMounted(() => {
   if (canvas.value) {
