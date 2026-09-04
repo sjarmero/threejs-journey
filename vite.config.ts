@@ -1,13 +1,14 @@
 // vite.config.js
-import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {dirname, join} from 'node:path';
+import { defineConfig } from 'vite';
+import glsl from 'vite-plugin-glsl';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), glsl()],
   resolve: {
     alias: {
       '~': join(__dirname, '.')
