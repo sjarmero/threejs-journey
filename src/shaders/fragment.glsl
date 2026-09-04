@@ -1,13 +1,12 @@
 precision mediump float;
 
-uniform vec3 uColor;
-uniform sampler2D uTexture;
-
 varying vec2 vUv;
-varying float vElevation;
 
 void main() {
-  vec4 textureColor = texture2D(uTexture, vUv);
-  textureColor.rgb *= vElevation + 0.5;
-  gl_FragColor = textureColor;
+  float barX = step(0.4, mod(vUv.x * 10.0, 1.0)) * step(0.8, mod(vUv.y * 10.0, 1.0));
+  float barY = step(0.4, mod(vUv.y * 10.0, 1.0)) * step(0.8, mod(vUv.x * 10.0, 1.0));
+
+  float strength = barX + barY;
+
+  gl_FragColor = vec4(vec3(strength), 1.0);
 }
